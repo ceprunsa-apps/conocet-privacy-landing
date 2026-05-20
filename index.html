@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — ConoceT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-navy:   #0f172a; /* Azul institucional profundo */
+      --unsa-crimson:   #7f1d1d; /* Carmesí académico */
+      --text-main:      #1e293b;
+      --text-muted:     #64748b;
+      --bg-pure:        #ffffff;
+      --bg-surface:     #f8fafc;
+      --bg-card:        #f1f5f9;
+      --border-light:   #e2e8f0;
+      --border-strong:  #cbd5e1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg-pure);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.75;
+    }
+
+    /* Forzar fondo blanco y protección para imágenes/logos con fondo oscuro */
+    img, .logo-wrapper {
+      background-color: #ffffff !important;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      display: inline-block;
+    }
+
+    /* ── Barra de Navegación Superior Móvil/Global ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 1.5rem;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-brand img {
+      height: 36px;
+      width: auto;
+      padding: 4px;
+    }
+
+    /* Contenedor del scroll horizontal en móvil */
+    .nav-container-mobile {
+      position: relative;
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container-mobile::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; width: 30px;
+      background: linear-gradient(90deg, transparent, var(--bg-surface));
+      pointer-events: none;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 1rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .topbar-nav::-webkit-scrollbar { display: none; }
+
+    .topbar-nav a {
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-pure);
+      transition: all 0.2s ease;
+    }
+
+    .topbar-nav a.active {
+      color: var(--unsa-crimson);
+      background: #fef2f2;
+      border-color: rgba(127, 29, 29, 0.3);
+      font-weight: 700;
+    }
+
+    /* ── Estructura de la Página ── */
+    .page-layout {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 8rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 4rem;
+    }
+
+    /* ── Menú Lateral de Contenidos (Escritorio) ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+    }
+
+    .toc-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-list a {
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .toc-list a .num {
+      font-weight: 700;
+      color: var(--border-strong);
+      font-size: 0.75rem;
+    }
+
+    .toc-list a:hover {
+      color: var(--primary-navy);
+      background: var(--bg-surface);
+    }
+
+    .toc-list a.active {
+      color: var(--primary-navy);
+      background: var(--bg-surface);
+      border-left-color: var(--unsa-crimson);
+      font-weight: 700;
+    }
+
+    .toc-list a.active .num {
+      color: var(--unsa-crimson);
+    }
+
+    /* ── Contenido Principal ── */
+    .main-content {
+      min-width: 0;
+    }
+
+    .doc-header {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid var(--primary-navy);
+    }
+
+    .logo-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-header img {
+      height: 70px;
+      width: auto;
+      padding: 8px;
+    }
+
+    .doc-badge {
+      font-family: 'DM Sans', sans-serif;
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--unsa-crimson);
+      background: #fef2f2;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(127, 29, 29, 0.15);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: var(--primary-navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .doc-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .doc-meta strong {
+      color: var(--primary-navy);
+    }
+
+    .intro-block {
+      font-size: 1.15rem;
+      color: #334155;
+      line-height: 1.8;
+      margin-bottom: 4rem;
+    }
+
+    /* ── Secciones Editoriales ── */
+    .section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 140px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--unsa-crimson);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--primary-navy);
+      font-weight: 700;
+    }
+
+    .section-body p {
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── Tablas de Contenido Legal (Reemplazo de UL) ── */
+    .legal-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .legal-table th {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-surface);
+      color: var(--primary-navy);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .legal-table td {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .legal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .legal-table .concept {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      color: var(--primary-navy);
+      width: 25%;
+      min-width: 140px;
+    }
+
+    .legal-table .status-badge {
+      font-family: 'DM Sans', sans-serif;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #16a34a;
+      background: #f0fdf4;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(22, 163, 74, 0.15);
+    }
+
+    /* Cajas aclaratorias */
+    .note-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary-navy);
+      padding: 1.5rem;
+      margin-top: 1.75rem;
+      border-radius: 4px;
+    }
+
+    .note-box p {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* Bloque corporativo / académico de contacto */
+    .contact-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-block p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-link {
+      font-family: 'DM Sans', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--unsa-crimson);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-link:hover {
+      opacity: 0.8;
+    }
+
+    .contact-link svg {
+      width: 18px; height: 18px;
+    }
+
+    /* ── Pie de Página (Footer) ── */
+    footer {
+      background: var(--primary-navy);
+      color: #94a3b8;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-left .footer-app-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--bg-pure);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-left .footer-tagline {
+      font-size: 0.85rem;
+    }
+
+    .footer-center {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-center img {
+      align-self: flex-start;
+      max-height: 45px;
+      width: auto;
+      padding: 4px;
+    }
+
+    .footer-center .footer-ceprunsa-name {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-right {
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #1e293b;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ── Responsividad Eficiente ── */
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        padding-top: 1rem;
+      }
+      .sidebar { display: none; }
+      .nav-container-mobile { display: block; }
+      .doc-header { margin-bottom: 2.5rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 650px) {
+      .legal-table .concept {
+        width: 100%;
+        display: block;
+        padding-bottom: 0.25rem;
+      }
+      .legal-table td {
+        display: block;
+        padding: 0.85rem 1.25rem;
+      }
+      .legal-table th {
+        display: none; /* Ocultar cabecera en pantallas muy chicas para colapsar filas */
+      }
+      .legal-table tr {
+        border-bottom: 1px solid var(--border-light);
+        display: block;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Navegación principal e institucional">
+    <div class="topbar-inner">
+      <a href="#top" class="topbar-brand" title="Volver al inicio">
+        <img src="otro-mini2.png" alt="ConoceT" />
+      </a>
+    </div>
+    <div class="nav-container-mobile">
+      <div class="topbar-nav" id="topbarNav">
+        <a href="#sec1">1. Datos</a>
+        <a href="#sec2">2. Usos</a>
+        <a href="#sec3">3. Resguardo</a>
+        <a href="#sec4">4. Control</a>
+        <a href="#sec5">5. Rastreadores</a>
+        <a href="#sec6">6. Enmiendas</a>
+        <a href="#sec7">7. Canales</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-layout" id="top">
+
+    <aside class="sidebar" aria-label="Tabla de contenidos de la política">
+      <p class="toc-label">Secciones del Documento</p>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#sec1"><span class="num">01</span> Datos Recopilados</a></li>
+        <li><a href="#sec2"><span class="num">02</span> Uso de los Datos</a></li>
+        <li><a href="#sec3"><span class="num">03</span> Almacenamiento Local</a></li>
+        <li><a href="#sec4"><span class="num">04</span> Propiedad del Usuario</a></li>
+        <li><a href="#sec5"><span class="num">05</span> Cookies y Rastreo</a></li>
+        <li><a href="#sec6"><span class="num">06</span> Actualizaciones</a></li>
+        <li><a href="#sec7"><span class="num">07</span> Contacto Oficial</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="doc-header">
+        <div class="logo-header">
+          <img src="CONOCET_LOGO.png" alt="ConoceT — Descubre tu camino, construye tu futuro" />
+        </div>
+        <div class="doc-badge">Marco de Privacidad Legal</div>
+        <h1>Política de Privacidad</h1>
+        <p class="doc-meta">Última revisión formal: <strong>Mayo de 2026</strong></p>
+      </header>
+
+      <div class="intro-block">
+        <p>
+          En <strong>ConoceT</strong>, salvaguardamos tu privacidad con rigurosidad institucional. Este documento detalla de manera transparente el procesamiento de información dentro de nuestra plataforma de orientación vocacional. Hemos estructurado este ecosistema bajo el principio fundamental de <strong>privacidad absoluta por diseño</strong>: tus datos te pertenecen por completo y no abandonan tu terminal móvil bajo ninguna circunstancia.
+        </p>
+      </div>
+
+      <section class="section" id="sec1">
+        <div class="section-header">
+          <span class="section-num">I.</span>
+          <h2>Datos que Recopilamos</h2>
+        </div>
+        <div class="section-body">
+          <p>Para proporcionar evaluaciones psicotécnicas rigurosas y diagnósticos vocacionales certeros, la aplicación procesa exclusivamente las siguientes variables informativas:</p>
+          
+          <div class="legal-table-wrapper">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Dato Requerido</th>
+                  <th>Finalidad del Procesamiento Local</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept">Nombre</td>
+                  <td>Destinado a la personalización de la interfaz y la correcta emisión de reportes técnicos.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Correo electrónico</td>
+                  <td>Utilizado estrictamente como el token llave de tu identidad local desvinculada.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Fecha de nacimiento</td>
+                  <td>Requerida para segmentar las métricas por edad cronológica y contextualizar los baremos.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Datos escolares</td>
+                  <td>Información sobre tu nivel formativo actual y áreas de interés académico para situar los rangos de recomendación.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec2">
+        <div class="section-header">
+          <span class="section-num">II.</span>
+          <h2>Uso de los Datos</h2>
+        </div>
+        <div class="section-body">
+          <p>Toda la información capturada se somete a procesos algorítmicos automatizados con el fin exclusivo de:</p>
+
+          <div class="legal-table-wrapper">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Módulo</th>
+                  <th>Objetivo Operativo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept">Perfil Vocacional</td>
+                  <td>Estructurar un perfil de aptitudes y rasgos de personalidad basados en los reactivos del test.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Recomendación Profesional</td>
+                  <td>Contrastar tus resultados con la oferta curricular vigente de carreras universitarias y técnicas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec3">
+        <div class="section-header">
+          <span class="section-num">III.</span>
+          <h2>Almacenamiento Local y Seguridad</h2>
+        </div>
+        <div class="section-body">
+          <p>Establecemos medidas de máxima seguridad técnica. Entendemos que el método idóneo para resguardar tu información es prescindir de almacenes centralizados en internet.</p>
+
+          <div class="legal-table-wrapper">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Componente Arquitectónico</th>
+                  <th>Especificación Técnica de Resguardo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept">Cero Servidores</td>
+                  <td>ConoceT no distribuye, guarda ni comunica tus datos a repositorios externos en la nube o intermediarios.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Arquitectura Local</td>
+                  <td>Los registros se encapsulan en el almacenamiento físico del dispositivo móvil implementando tecnologías nativas seguras (<strong>Hive</strong> y <strong>SharedPreferences</strong>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section" id="sec4">
+        <div class="section-header">
+          <span class="section-num">IV.</span>
+          <h2>Propiedad de los Datos por parte del Usuario</h2>
+        </div>
+        <div class="section-body">
+          <p>Ostentas la soberanía legal y técnica de tu información, disponiendo de herramientas directas para su gobernanza:</p>
+
+          <div class="legal-table-wrapper">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Derecho de Control</th>
+                  <th>Mecanismo de Ejecución Exclusivo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept">Acceso Directo</td>
+                  <td>Posibilidad de auditar y actualizar tu información desde el panel interno de configuración.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Supresión Irreversible</td>
+                  <td>Puedes provocar la destrucción total de tus datos desinstalando el software o eliminando el almacenamiento de almacenamiento y caché en las preferencias de tu sistema operativo. Esta acción destruye los registros de manera perentoria y definitiva.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec5">
+        <div class="section-header">
+          <span class="section-num">V.</span>
+          <h2>Ausencia de Cookies y Rastreadores de Terceros</h2>
+        </div>
+        <div class="section-body">
+          <p>Nos saltamos por completo las malas prácticas habituales del entorno web. Al estructurarse como una aplicación nativa basada en entornos de ejecución estrictamente locales, ConoceT garantiza la exclusión total de tecnologías invasivas de seguimiento:</p>
+          
+          <div class="legal-table-wrapper">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Elemento Auditado</th>
+                  <th>Estado en la Plataforma</th>
+                  <th>Descripción del Aislamiento Técnico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept">Sin cookies</td>
+                  <td><span class="status-badge">Exento</span></td>
+                  <td>Al ser una aplicación móvil nativa con procesamiento local, no utilizamos ningún tipo de cookie o token de sesión web de rastreo.</td>
+                </tr>
+                <tr>
+                  <td class="concept">Sin rastreadores (Trackers)</td>
+                  <td><span class="status-badge">Exento</span></td>
+                  <td>ConoceT no incluye herramientas de análisis de terceros (como Google Analytics, Firebase Analytics o Facebook SDK) ni redes de publicidad que rastreen tu comportamiento o recopilen información sobre el uso de tu dispositivo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec6">
+        <div class="section-header">
+          <span class="section-num">VI.</span>
+          <h2>Cambios a esta Política de Privacidad</h2>
+        </div>
+        <div class="section-body">
+          <p>Este marco regulatorio podría modificarse con el fin de incorporar nuevas herramientas operativas o actualizaciones de seguridad. Con todo, la premisa inquebrantable de <strong>almacenamiento en local y privacidad absoluta</strong> persistirá inmutable.</p>
+          <p>Cualquier reestructuración formal será notificada explícitamente mediante un aviso destacado en el inicio de la interfaz de usuario.</p>
+        </div>
+      </section>
+
+      <section class="section" id="sec7">
+        <div class="section-header">
+          <span class="section-num">VII.</span>
+          <h2>Contacto</h2>
+        </div>
+        <div class="section-body">
+          <p>Si deseas plantear dudas formales o remitir comentarios sobre los criterios de privacidad de ConoceT, puedes contactar al departamento técnico:</p>
+          <div class="contact-block">
+            <h3>Equipo de Aplicaciones Móviles</h3>
+            <p>Centro Preuniversitario de la Universidad Nacional de San Agustín — CEPRUNSA</p>
+            <a href="mailto:aplicaciones.moviles@cepr.unsa.pe" class="contact-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+              aplicaciones.moviles@cepr.unsa.pe
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-app-name">ConoceT</div>
+        <div class="footer-tagline">Descubre tu camino, construye tu futuro</div>
+      </div>
+      <div class="footer-center">
+        <img src="LOGO_CEPRUNSA-03.png" alt="CEPRUNSA" />
+        <span class="footer-ceprunsa-name">CEPRUNSA</span>
+      </div>
+      <div class="footer-right">
+        Universidad Nacional de San Agustín<br />
+        Arequipa, Perú
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="footer-bottom">
+      <span>© 2026 CEPRUNSA — Todos los derechos reservados</span>
+      <span>Política de Privacidad · ConoceT v1.0</span>
+    </div>
+  </footer>
+
+  <script>
+    // Resaltado dinámico bidireccional (Escritorio e índice Móvil)
+    const sections = document.querySelectorAll('.section[id]');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const navLinks = document.querySelectorAll('#topbarNav a');
+
+    function setActive(id) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-20% 0px -60% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
